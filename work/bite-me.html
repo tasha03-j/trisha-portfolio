@@ -1,167 +1,226 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bite Me | It all starts with just a bite</title>
-<meta name="description" content="Bite Me is a bite-sized dessert brand: tarts, puffs, brownie bites, truffles, granola bites and cupcakes.">
+<meta name="description" content="Bite Me: bite-sized cheesecakes, tarts, cupcakes, brownies and puffs for events, celebrations and gifting.">
+<link rel="icon" href="../assets/bite/logo.png">
 <link rel="stylesheet" href="../assets/base.css">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,500&display=swap" rel="stylesheet">
 <style>
-:root{--cocoa:#1C100B;--cocoa2:#2A1810;--kraft:#C99A68;--cream:#F6E9D7;--rasp:#B3243F;--gold:#E2B979;--ff:'Fraunces',Georgia,serif;--bg:var(--cocoa);--ink:var(--cream);--line:rgba(246,233,215,.16);--muted:#b8a590}
-body{background:var(--cocoa);color:var(--cream);font-family:var(--body)}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:250;opacity:.07;mix-blend-mode:screen;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root{--cocoa:#240D09;--cocoa2:#33150F;--peach:#FBDCC0;--cherry:#D8343D;--gold:#EDBE91;--ff:'Fraunces',Georgia,serif;--bg:var(--cocoa);--ink:var(--peach);--line:rgba(251,220,192,.17);--muted:#c2a590}
+body{background:var(--cocoa);color:var(--peach);font-family:var(--body)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:250;opacity:.06;mix-blend-mode:screen;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 h1,h2,h3{font-family:var(--ff);font-weight:300;letter-spacing:-.02em;line-height:1}
 em{font-family:var(--ff);font-style:italic;font-weight:300;color:var(--gold)}
-#prog{background:var(--gold)}
-.back{background:rgba(28,16,11,.75);color:var(--cream);border-color:var(--line)}
-.btn{background:var(--cream);color:var(--cocoa);border-color:var(--cream)}
-.btn:hover{background:var(--gold);border-color:var(--gold);color:var(--cocoa)}
-.btn.ghost{background:transparent;color:var(--cream);border-color:var(--line)}
-.btn.ghost:hover{background:var(--cream);color:var(--cocoa)}
+#prog{background:var(--cherry)}
+.cur i{background:var(--peach)}.cur b{border-color:var(--peach)}
+.back{background:rgba(36,13,9,.78);color:var(--peach);border-color:var(--line)}
+.btn{background:var(--peach);color:var(--cocoa);border-color:var(--peach)}
+.btn:hover{background:var(--cherry);border-color:var(--cherry);color:#fff}
+.btn.ghost{background:transparent;color:var(--peach);border-color:var(--line)}
+.btn.ghost:hover{background:var(--peach);color:var(--cocoa);border-color:var(--peach)}
+.btn.red{background:var(--cherry);border-color:var(--cherry);color:#fff}
+.btn.red:hover{background:var(--peach);color:var(--cocoa);border-color:var(--peach)}
 .kick{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:18px}
-.top{position:fixed;right:18px;top:16px;z-index:150;display:flex;gap:10px;align-items:center}
-.top a{padding:9px 16px;border-radius:99px;background:var(--cream);color:var(--cocoa);text-decoration:none;font-weight:700;font-size:.8rem;transition:.3s var(--ease)}
-.top a:hover{background:var(--gold)}
-.top span{font-family:var(--ff);font-style:italic;font-size:1.3rem;margin-right:4px;color:var(--cream)}
+.top{position:fixed;right:18px;top:14px;z-index:150;display:flex;gap:10px;align-items:center}
+.top img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px rgba(251,220,192,.3)}
+.top a{padding:10px 16px;border-radius:99px;background:var(--peach);color:var(--cocoa);text-decoration:none;font-weight:700;font-size:.8rem;transition:.3s var(--ease)}
+.top a:hover{background:var(--cherry);color:#fff}
 
 /* HERO */
 .hero{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;padding:110px 5vw 70px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;right:-12vw;top:50%;width:60vw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(201,154,104,.28),transparent 65%);transform:translateY(-50%);animation:glow 8s ease-in-out infinite}
+.hero::before{content:"";position:absolute;right:-12vw;top:50%;width:60vw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(216,52,61,.28),transparent 65%);transform:translateY(-50%);animation:glow 8s ease-in-out infinite}
 @keyframes glow{50%{transform:translateY(-50%) scale(1.12);opacity:.7}}
 .hero h1{font-size:clamp(3.6rem,9.2vw,9.2rem);line-height:.92;position:relative;z-index:2}
 .hero h1 em{display:block}
-.hero p.sub{max-width:430px;color:#d9c6ae;margin:30px 0 34px;font-size:1.05rem;position:relative;z-index:2}
-.hero .row{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:2}
 .drizzle{width:min(420px,70%);margin-top:6px;display:block}
-.drizzle path{stroke:var(--gold);stroke-width:4;fill:none;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;animation:dr 2.2s .9s var(--ease) forwards}
+.drizzle path{stroke:var(--cherry);stroke-width:4;fill:none;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;animation:dr 2.2s .9s var(--ease) forwards}
 @keyframes dr{to{stroke-dashoffset:0}}
+.hero p.sub{max-width:450px;color:#e6cdb6;margin:30px 0 30px;font-size:1.05rem;position:relative;z-index:2}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:2}
 .hero .ph{position:relative;aspect-ratio:4/5;max-width:520px;margin-left:auto;width:100%}
 .hero .arch{position:absolute;inset:0;border-radius:999px 999px 24px 24px;overflow:hidden;clip-path:inset(100% 0 0 0 round 999px 999px 24px 24px);animation:un 1.6s .2s var(--ease) forwards;box-shadow:0 40px 80px -30px #000}
 @keyframes un{to{clip-path:inset(0 0 0 0 round 999px 999px 24px 24px)}}
 .hero .arch img{width:100%;height:100%;object-fit:cover;object-position:68% 55%;transform:scale(1.12);animation:kb 14s ease-in-out infinite alternate}
 @keyframes kb{to{transform:scale(1)}}
-.hero .tag2{position:absolute;left:-30px;bottom:50px;background:var(--cream);color:var(--cocoa);padding:14px 20px;border-radius:18px;font-family:var(--ff);font-style:italic;font-size:1.15rem;z-index:3;animation:fl 5s ease-in-out infinite;box-shadow:0 20px 40px -20px #000}
-.hero .tag2 small{display:block;font-family:var(--mono);font-style:normal;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rasp)}
+.hero .seal{position:absolute;right:-26px;top:20px;width:118px;height:118px;z-index:3;animation:spin 22s linear infinite}
+.hero .seal img{position:absolute;left:50%;top:50%;width:62px;height:62px;border-radius:50%;transform:translate(-50%,-50%);animation:spin 22s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.seal svg{width:100%;height:100%}.seal text{font-family:var(--mono);font-size:9.5px;letter-spacing:2.6px;fill:var(--peach)}
+.hero .tag2{position:absolute;left:-30px;bottom:50px;background:var(--peach);color:var(--cocoa);padding:14px 20px;border-radius:18px;font-family:var(--ff);font-style:italic;font-size:1.15rem;z-index:3;animation:fl 5s ease-in-out infinite;box-shadow:0 20px 40px -20px #000}
+.hero .tag2 small{display:block;font-family:var(--mono);font-style:normal;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cherry)}
 @keyframes fl{50%{transform:translateY(-10px)}}
 .scroll{position:absolute;left:5vw;bottom:24px;font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;gap:12px;align-items:center}
 .scroll i{width:50px;height:1px;background:var(--gold);transform-origin:left;animation:sc 2s ease-in-out infinite}
 @keyframes sc{50%{transform:scaleX(.3)}}
-@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:100px}.hero .ph{margin:20px auto 0;max-width:360px}.hero .tag2{left:-8px}.scroll{display:none}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:100px}.hero .ph{margin:20px auto 0;max-width:360px}.hero .tag2{left:-8px}.hero .seal{right:-10px}.scroll{display:none}}
 
 /* MARQUEE */
 .mq{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:22px 0;background:var(--cocoa2)}
-.mq div{display:inline-flex;animation:mq 40s linear infinite}
-.mq span{font-family:var(--ff);font-size:clamp(2.2rem,5vw,4rem);font-weight:300;padding:0 28px;display:inline-flex;align-items:center;gap:56px;color:transparent;-webkit-text-stroke:1px rgba(246,233,215,.55)}
+.mq div{display:inline-flex;animation:mq 46s linear infinite}
+.mq span{font-family:var(--ff);font-size:clamp(2.2rem,5vw,4rem);font-weight:300;padding:0 28px;display:inline-flex;align-items:center;gap:56px;color:transparent;-webkit-text-stroke:1px rgba(251,220,192,.55)}
 .mq span:nth-child(even){font-style:italic;color:var(--gold);-webkit-text-stroke:0}
-.mq span::after{content:"✦";font-size:1.2rem;color:var(--gold);-webkit-text-stroke:0}
+.mq span::after{content:"✦";font-size:1.2rem;color:var(--cherry);-webkit-text-stroke:0}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* STATEMENT */
 .state{padding:160px 5vw;max-width:1250px;margin:0 auto}
 .state p{font-family:var(--ff);font-weight:300;font-size:clamp(2rem,5vw,4.4rem);line-height:1.12;letter-spacing:-.02em}
-.state .w{color:rgba(246,233,215,.2);transition:color .5s}
-.state .w.lit{color:var(--cream)}
+.state .w{color:rgba(251,220,192,.2);transition:color .5s}
+.state .w.lit{color:var(--peach)}
 .state .w.lit.g{color:var(--gold);font-style:italic}
 
 /* SHOWCASE */
 .show{padding:40px 5vw 120px;position:relative}
 .show .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:60px}
 .show h2{font-size:clamp(2.6rem,6vw,5.6rem)}
-.show .head p{max-width:360px;color:#d9c6ae}
+.show .head p{max-width:360px;color:#e6cdb6}
 .sg{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start}
 .sticky{position:sticky;top:90px;aspect-ratio:4/5;max-height:80vh;border-radius:26px;overflow:hidden;background:var(--cocoa2);box-shadow:0 40px 80px -40px #000}
 .sticky img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 100% 0);transition:clip-path 1s var(--ease),transform 1.6s var(--ease);transform:scale(1.15)}
 .sticky img.on{clip-path:inset(0 0 0 0);transform:scale(1);z-index:2}
 .sticky img.prev{clip-path:inset(0 0 0 0);z-index:1}
-.sticky .n{position:absolute;right:18px;bottom:14px;z-index:5;font-family:var(--ff);font-size:5rem;color:rgba(246,233,215,.9);mix-blend-mode:overlay;line-height:1}
+.sticky .n{position:absolute;right:18px;bottom:14px;z-index:5;font-family:var(--ff);font-size:5rem;color:rgba(251,220,192,.9);mix-blend-mode:overlay;line-height:1}
 .items{display:flex;flex-direction:column}
-.it{padding:56px 0;border-top:1px solid var(--line);min-height:58vh;display:flex;flex-direction:column;justify-content:center;opacity:.35;transition:opacity .6s}
+.it{padding:56px 0;border-top:1px solid var(--line);min-height:62vh;display:flex;flex-direction:column;justify-content:center;opacity:.35;transition:opacity .6s}
 .it.on{opacity:1}
 .it:last-child{border-bottom:1px solid var(--line)}
 .it .no{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:var(--gold)}
 .it h3{font-size:clamp(2.6rem,5vw,4.6rem);margin:14px 0}
 .it h3 em{display:inline}
-.it p{max-width:420px;color:#d9c6ae}
+.it p{max-width:440px;color:#e6cdb6}
 .it .ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .it .ch span{border:1px solid var(--line);border-radius:99px;padding:5px 13px;font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.it .pr{margin-top:18px;font-family:var(--ff);font-size:1.5rem;color:var(--peach)}
+.it .pr b{color:var(--cherry);font-weight:500}
+.it .pr s{opacity:.5;font-size:1.1rem}
 .it .mimg{display:none}
 @media(max-width:860px){.sg{grid-template-columns:1fr}.sticky{display:none}.it{min-height:0;opacity:1;padding:40px 0}.it .mimg{display:block;border-radius:20px;overflow:hidden;margin-bottom:22px;aspect-ratio:4/3}.it .mimg img{width:100%;height:100%;object-fit:cover}}
 
-/* BENTO */
-.bento{padding:60px 5vw 120px;background:var(--cream);color:var(--cocoa)}
+/* GALLERY */
+.bento{padding:60px 5vw 120px;background:var(--peach);color:var(--cocoa)}
 .bento h2{font-size:clamp(2.6rem,6vw,5.4rem);margin-bottom:46px;max-width:900px}
-.bento h2 em{color:var(--rasp)}
+.bento h2 em{color:var(--cherry)}
 .bg{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:150px;gap:16px}
 .bc{position:relative;border-radius:22px;overflow:hidden;background:#000}
 .bc img{width:100%;height:116%;object-fit:cover;transition:transform 1.2s var(--ease);will-change:transform}
 .bc:hover img{transform:scale(1.08) !important}
-.bc .cp{position:absolute;left:14px;bottom:14px;background:var(--cream);color:var(--cocoa);padding:5px 14px;border-radius:99px;font-size:.74rem;font-weight:700;transform:translateY(10px);opacity:0;transition:.4s var(--ease)}
+.bc .cp{position:absolute;left:14px;bottom:14px;background:var(--peach);color:var(--cocoa);padding:5px 14px;border-radius:99px;font-size:.74rem;font-weight:700;transform:translateY(10px);opacity:0;transition:.4s var(--ease)}
 .bc:hover .cp{transform:none;opacity:1}
-.b1{grid-column:span 7;grid-row:span 3}.b2{grid-column:span 5;grid-row:span 2}.b3{grid-column:span 5;grid-row:span 3}.b4{grid-column:span 4;grid-row:span 3}.b5{grid-column:span 3;grid-row:span 2}.b6{grid-column:span 7;grid-row:span 2}
-@media(max-width:800px){.bg{grid-auto-rows:110px}.b1,.b6{grid-column:span 12}.b2,.b3,.b4,.b5{grid-column:span 6}}
+.g1{grid-column:span 7;grid-row:span 3}.g2{grid-column:span 5;grid-row:span 2}.g3{grid-column:span 5;grid-row:span 3}.g4{grid-column:span 4;grid-row:span 3}.g5{grid-column:span 3;grid-row:span 2}.g6{grid-column:span 4;grid-row:span 2}.g7{grid-column:span 4;grid-row:span 2}.g8{grid-column:span 4;grid-row:span 2}
+@media(max-width:800px){.bg{grid-auto-rows:110px}.g1{grid-column:span 12}.g2,.g3,.g4,.g5,.g6,.g7,.g8{grid-column:span 6}}
 
-/* BOX */
-.box{padding:130px 5vw;background:var(--cocoa2);position:relative;overflow:hidden}
-.box .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
-.box h2{font-size:clamp(2.6rem,5.4vw,5rem);display:block}
-.box h2 em,.story h2 em,.bento h2 em,.show h2 em,footer h2 em{display:inline}
-.top span{mix-blend-mode:difference}
-.box p.l{color:#d9c6ae;margin:20px 0 28px;max-width:420px}
-.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.pk{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;border:1.5px solid transparent;padding:0;background:#000;transition:transform .4s var(--ease),border-color .3s}
-.pk img{width:100%;height:100%;object-fit:cover;opacity:.55;transition:opacity .4s,transform .8s var(--ease)}
-.pk:hover img{opacity:.85;transform:scale(1.08)}
-.pk.on{border-color:var(--gold);transform:scale(.96)}
-.pk.on img{opacity:1}
-.pk span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 10px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-family:var(--ff);font-size:1.05rem;color:var(--cream);text-align:left}
-.pk b{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--cocoa);display:grid;place-items:center;font-size:.8rem;transform:scale(0);transition:transform .35s var(--ease)}
-.pk.on b{transform:scale(1)}
-.msg{margin-top:20px;padding:20px 22px;border:1px dashed var(--line);border-radius:18px;font-family:var(--ff);font-style:italic;font-size:1.2rem;min-height:80px;color:var(--cream)}
-.box .acts{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,120px);background:var(--gold);color:var(--cocoa);padding:12px 22px;border-radius:99px;font-weight:700;z-index:300;transition:transform .5s var(--ease)}
+/* WHY */
+.why{padding:130px 5vw;max-width:1250px;margin:0 auto}
+.why h2{font-size:clamp(2.6rem,6vw,5rem);max-width:800px;margin-bottom:50px}
+.wg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.wc{padding:30px 26px 32px;border:1px solid var(--line);border-radius:24px;background:var(--cocoa2);transition:transform .45s var(--ease),background .45s,border-color .45s;position:relative;overflow:hidden;min-height:240px}
+.wc:hover{transform:translateY(-10px);background:var(--cherry);border-color:var(--cherry)}
+.wc .n{font-family:var(--ff);font-style:italic;font-size:3.6rem;color:var(--gold);line-height:1;transition:color .4s}
+.wc:hover .n{color:var(--peach)}
+.wc h3{font-size:1.7rem;margin:18px 0 8px}
+.wc p{color:#e6cdb6;font-size:.95rem}
+@media(max-width:900px){.wg{grid-template-columns:1fr 1fr}}@media(max-width:560px){.wg{grid-template-columns:1fr}}
+
+/* MENU */
+.menu{padding:120px 5vw;background:var(--cocoa2);border-block:1px solid var(--line)}
+.mn{max-width:1180px;margin:0 auto}
+.menu h2{font-size:clamp(2.6rem,6vw,5rem);margin-bottom:40px}
+.mtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.mtabs button{padding:10px 20px;border-radius:99px;border:1px solid var(--line);background:transparent;font-weight:700;font-size:.85rem;color:var(--peach);transition:.25s}
+.mtabs button.on,.mtabs button:hover{background:var(--peach);color:var(--cocoa);border-color:var(--peach)}
+.mbody{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center;animation:sw .6s var(--ease)}
+@keyframes sw{from{opacity:0;transform:translateY(14px)}}
+.mimg{aspect-ratio:4/3;border-radius:24px;overflow:hidden}
+.mimg img{width:100%;height:100%;object-fit:cover}
+.board{background:var(--cocoa);border:1px solid var(--line);border-radius:24px;padding:26px 28px}
+.board h3{font-size:2rem;margin-bottom:6px}
+.board .fl{color:#e6cdb6;font-size:.92rem;margin-bottom:18px}
+.board .fl b{color:var(--gold);font-weight:500}
+.pl{list-style:none}
+.pl li{display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:1.02rem}
+.pl li::after{content:"";order:2;flex:1;border-bottom:1px dotted rgba(251,220,192,.25);transform:translateY(-4px)}
+.pl li span:first-child{order:1}.pl li span:last-child{order:3;font-family:var(--ff);font-size:1.4rem;color:var(--peach)}
+.pl li.save span:last-child{color:var(--cherry)}
+.pl s{opacity:.5;font-size:.9rem;margin-right:6px}
+@media(max-width:860px){.mbody{grid-template-columns:1fr}}
+
+/* ORDER */
+.order{padding:130px 5vw;position:relative;overflow:hidden}
+.order .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:.95fr 1.05fr;gap:60px;align-items:start}
+.order h2{font-size:clamp(2.6rem,5.4vw,5rem)}
+.order p.l{color:#e6cdb6;margin:20px 0 20px;max-width:420px}
+.qs{display:grid;gap:12px}
+.q{display:grid;grid-template-columns:70px 1fr auto;gap:16px;align-items:center;padding:12px 16px 12px 12px;border:1px solid var(--line);border-radius:20px;background:var(--cocoa2);transition:border-color .3s,transform .3s var(--ease)}
+.q.act{border-color:var(--gold);transform:translateX(6px)}
+.q img{width:70px;height:70px;border-radius:14px;object-fit:cover}
+.q b{font-family:var(--ff);font-weight:500;font-size:1.25rem;display:block}
+.q small{color:var(--muted);font-size:.78rem}
+.stp{display:flex;align-items:center;gap:10px}
+.stp button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:1.1rem;color:var(--peach);transition:.2s}
+.stp button:hover{background:var(--cherry);border-color:var(--cherry);color:#fff}
+.stp output{min-width:26px;text-align:center;font-family:var(--ff);font-size:1.5rem}
+.sum{background:var(--peach);color:var(--cocoa);border-radius:28px;padding:30px;position:sticky;top:90px}
+.sum h3{font-size:1.8rem;margin-bottom:12px}
+.sum ul{list-style:none;min-height:60px}
+.sum li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed rgba(36,13,9,.25);font-size:.95rem}
+.sum li small{display:block;color:#7a5a4b;font-size:.76rem}
+.sum .tot{font-family:var(--ff);font-weight:500;font-size:3.4rem;letter-spacing:-.03em;margin:14px 0 2px;line-height:1}
+.sum .sv{font-size:.85rem;color:var(--cherry);min-height:1.3em;font-weight:700}
+.msg{margin-top:14px;padding:14px 16px;border:1px dashed rgba(36,13,9,.3);border-radius:14px;font-family:var(--ff);font-style:italic;font-size:1.02rem;min-height:70px}
+.sum .acts{display:flex;gap:10px;margin-top:14px}
+.sum .btn{background:var(--cocoa);color:var(--peach);border-color:var(--cocoa)}
+.sum .btn:hover{background:var(--cherry);border-color:var(--cherry);color:#fff}
+.sum .fine{font-size:.74rem;color:#7a5a4b;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,120px);background:var(--peach);color:var(--cocoa);padding:12px 22px;border-radius:99px;font-weight:700;z-index:300;transition:transform .5s var(--ease);max-width:90vw}
 .toast.show{transform:translate(-50%,0)}
-@media(max-width:860px){.box .in{grid-template-columns:1fr;gap:36px}}
+@media(max-width:900px){.order .in{grid-template-columns:1fr;gap:36px}.sum{position:relative;top:0}}
 
 /* STORY */
-.story{padding:130px 5vw;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.story{padding:130px 5vw;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:center}
+.story .ph{border-radius:26px;overflow:hidden;position:relative;aspect-ratio:3/4;box-shadow:0 40px 80px -40px #000}
+.story .ph img{width:100%;height:112%;object-fit:cover;object-position:50% 30%}
 .story h2{font-size:clamp(2.4rem,5vw,4.4rem)}
-.story p{color:#d9c6ae;margin-top:22px;max-width:520px}
-.stats{display:grid;gap:22px}
+.story p{color:#e6cdb6;margin-top:22px;max-width:520px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
 .st{border-top:1px solid var(--line);padding-top:16px}
-.st .n{font-family:var(--ff);font-weight:300;font-size:clamp(3rem,6vw,5rem);color:var(--gold);line-height:1}
-.st p{margin:4px 0 0;font-size:.9rem}
-@media(max-width:860px){.story{grid-template-columns:1fr}}
+.st .n{font-family:var(--ff);font-weight:300;font-size:clamp(2.6rem,5vw,4rem);color:var(--gold);line-height:1}
+.st p{margin:4px 0 0;font-size:.85rem}
+@media(max-width:860px){.story{grid-template-columns:1fr;gap:36px}.story .ph{max-width:380px}}
 
 /* FOOT */
-footer{background:var(--kraft);color:var(--cocoa);padding:120px 5vw 40px;text-align:center;position:relative;overflow:hidden}
-footer h2{font-size:clamp(3rem,10vw,9.5rem);line-height:.9;color:var(--cocoa)}
-footer h2 em{color:var(--rasp)}
-footer p{margin:26px auto 34px;max-width:460px}
-footer .btn{background:var(--cocoa);color:var(--cream);border-color:var(--cocoa);font-size:1.05rem;padding:18px 34px}
-footer .btn:hover{background:var(--rasp);border-color:var(--rasp)}
-footer .fine{margin-top:90px;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;opacity:.75}
+footer{background:var(--cherry);color:#fff;padding:120px 5vw 40px;text-align:center;position:relative;overflow:hidden}
+footer .lg{width:96px;height:96px;border-radius:50%;margin:0 auto 26px;box-shadow:0 0 0 4px rgba(255,255,255,.25);animation:fl 5s ease-in-out infinite}
+footer h2{font-size:clamp(3rem,10vw,9.5rem);line-height:.9;color:#fff}
+footer h2 em{color:var(--peach)}
+footer p{margin:26px auto 34px;max-width:460px;color:#ffe3d0}
+footer .btn{background:var(--cocoa);color:var(--peach);border-color:var(--cocoa);font-size:1.05rem;padding:18px 34px}
+footer .btn:hover{background:var(--peach);color:var(--cocoa);border-color:var(--peach)}
+footer .fine{margin-top:90px;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;opacity:.85}
 </style></head><body>
 <div id="prog"></div>
 <a class="back" href="../index.html">← Portfolio</a>
-<div class="top"><span>bite me</span><a href="#box">Plan a box</a></div>
+<div class="top"><img src="../assets/bite/logo.png" alt="Bite Me logo"><a href="#order">Plan an order</a></div>
 
 <header class="hero" id="top">
   <div>
-    <span class="kick rv">Bite-sized desserts</span>
+    <span class="kick rv">Bite-sized desserts · events &amp; gifting</span>
     <h1 data-split>It all starts with <em>just a bite.</em></h1>
     <svg class="drizzle" viewBox="0 0 420 30" aria-hidden="true"><path d="M4 18 C40 4 70 28 110 14 S180 6 220 18 S300 28 340 12 S400 8 416 16"/></svg>
-    <p class="sub rv" style="--d:4">Tarts, puffs, brownie bites, truffles, granola bites and cupcakes. Small enough to share, rich enough to remember.</p>
-    <div class="row rv" style="--d:5"><a class="btn" href="#show" data-mag>Meet the bites ↓</a><a class="btn ghost" href="https://instagram.com/_bitemeifucan" target="_blank" rel="noopener" data-mag>@_bitemeifucan ↗</a></div>
+    <p class="sub rv" style="--d:4">Why commit to one big dessert when you can have a little bit of everything? Cheesecakes, tarts, cupcakes, brownies and puffs, made small on purpose.</p>
+    <div class="row rv" style="--d:5"><a class="btn red" href="#order" data-mag>Plan an order →</a><a class="btn ghost" href="#show" data-mag>See the menu ↓</a></div>
   </div>
-  <div class="ph"><div class="arch" data-speed=".05"><img src="../assets/bite/tarts.jpg" alt="Four chocolate and cream tarts on a wooden board"></div>
+  <div class="ph"><div class="arch"><img src="../assets/bite/tarts.jpg" alt="Four chocolate and cream tarts on a wooden board"></div>
+    <div class="seal"><svg viewBox="0 0 120 120"><defs><path id="c" d="M60 60 m-48 0 a48 48 0 1 1 96 0 a48 48 0 1 1 -96 0"/></defs><text><textPath href="#c">SMALL BITES • BIG IMPACT • SMALL BITES • BIG IMPACT •</textPath></text></svg><img src="../assets/bite/logo.png" alt=""></div>
     <div class="tag2"><small>Made small</small>on purpose.</div></div>
   <div class="scroll"><i></i>scroll</div>
 </header>
 
 <div class="mq"><div id="mq"></div></div>
 
-<section class="state" id="state"><p id="stt" data-t="Dessert shouldn't feel like a commitment. *Bite-sized* means you taste more, share more, and never have to choose just one. Every piece is made to be *small, rich and gone too soon.*"></p></section>
+<section class="state"><p id="stt" data-t="Why commit to one big dessert when you can have *a little bit of everything?* One event, many flavours. No plates, no cutting, just *one delicious bite* that is exactly enough."></p></section>
 
 <section class="show" id="show">
-  <div class="head"><div><span class="kick rv">The collection</span><h2 data-split>Six ways to <em>indulge.</em></h2></div><p class="rv">Every piece is bite-sized by design, so you can try them all.</p></div>
+  <div class="head"><div><span class="kick rv">The menu</span><h2 data-split>Seven ways to <em>indulge.</em></h2></div><p class="rv">Every piece is bite-sized by design, so guests can try more than one flavour.</p></div>
   <div class="sg">
     <div class="sticky" id="sticky"><span class="n" id="sn">01</span></div>
     <div class="items" id="items"></div>
@@ -169,39 +228,53 @@ footer .fine{margin-top:90px;font-family:var(--mono);font-size:.66rem;letter-spa
 </section>
 
 <section class="bento">
-  <span class="kick rv" style="color:var(--rasp)">From the kitchen</span>
-  <h2 data-split>Made by hand. <em>Finished</em> with care.</h2>
+  <span class="kick rv" style="color:var(--cherry)">A little bit of everything</span>
+  <h2 data-split>Made small. <em>Finished</em> with care.</h2>
   <div class="bg">
-    <div class="bc b1 rv"><img data-sp=".06" src="../assets/bite/cupcakes.jpg" alt="Four cupcakes on a wooden board"><span class="cp">Cupcakes</span></div>
-    <div class="bc b2 rv" style="--d:1"><img data-sp=".05" src="../assets/bite/brownie-bites.jpg" alt="Brownie bites coated in chocolate"><span class="cp">Brownie bites</span></div>
-    <div class="bc b3 rv"><img data-sp=".07" src="../assets/bite/puffs.jpg" alt="Two savoury puff pastries" style="object-position:50% 40%"><span class="cp">Puffs</span></div>
-    <div class="bc b4 rv" style="--d:1"><img data-sp=".05" src="../assets/bite/truffles.jpg" alt="Nine truffles in a box" style="object-position:50% 52%"><span class="cp">Truffle balls</span></div>
-    <div class="bc b5 rv" style="--d:2"><img data-sp=".04" src="../assets/bite/tarts.jpg" alt="Chocolate tarts" style="object-position:30% 60%"><span class="cp">Tarts</span></div>
-    <div class="bc b6 rv"><img data-sp=".05" src="../assets/bite/granola-bites.jpg" alt="Six granola bites in a box"><span class="cp">Granola bites</span></div>
+    <div class="bc g1 rv"><img data-sp=".06" src="../assets/bite/cheesecake-box.jpg" alt="Cheesecake bites in gift boxes"><span class="cp">Cheesecake gift boxes</span></div>
+    <div class="bc g2 rv" style="--d:1"><img data-sp=".05" src="../assets/bite/tart-raspberry-cream.jpg" alt="Raspberry and pistachio tartlets"><span class="cp">Tartlets</span></div>
+    <div class="bc g3 rv"><img data-sp=".07" src="../assets/bite/cupcakes.jpg" alt="Four cupcakes on a wooden board"><span class="cp">Cupcakes</span></div>
+    <div class="bc g4 rv" style="--d:1"><img data-sp=".05" src="../assets/bite/cheesecake-blueberry.jpg" alt="Blueberry cheesecake bites"><span class="cp">Blueberry cheesecake</span></div>
+    <div class="bc g5 rv" style="--d:2"><img data-sp=".04" src="../assets/bite/puffs.jpg" alt="Savoury puff pastries" style="object-position:50% 40%"><span class="cp">Puffs</span></div>
+    <div class="bc g6 rv"><img data-sp=".05" src="../assets/bite/brownie-box.jpg" alt="Brownie bites in a gift tub"><span class="cp">Brownie bites</span></div>
+    <div class="bc g7 rv" style="--d:1"><img data-sp=".05" src="../assets/bite/cupcake-orange.jpg" alt="Dark chocolate and orange cupcakes"><span class="cp">Dark chocolate &amp; orange</span></div>
+    <div class="bc g8 rv" style="--d:2"><img data-sp=".05" src="../assets/bite/cinnamon-rolls.jpg" alt="Mini cinnamon rolls"><span class="cp">Mini cinnamon rolls</span></div>
   </div>
 </section>
 
-<section class="box" id="box"><div class="in">
-  <div><span class="kick">Plan a box</span><h2 data-split>Pick your <em>bites.</em></h2>
-    <p class="l rv">Tap what you're craving. We'll write the message. Send it to us on Instagram and we'll take it from there.</p>
-    <div class="msg" id="msg">Pick at least one treat.</div>
-    <div class="acts"><button class="btn" id="send" data-mag>Copy and open Instagram ↗</button></div></div>
-  <div class="pick" id="pick"></div>
+<section class="why">
+  <span class="kick rv">Why bite-sized?</span>
+  <h2 data-split>One event. <em>Many flavours.</em></h2>
+  <div class="wg" id="wg"></div>
+</section>
+
+<section class="menu" id="menu"><div class="mn">
+  <span class="kick rv">Menu &amp; pricing</span><h2 data-split>Pick a box, <em>any box.</em></h2>
+  <div class="mtabs" id="mtabs"></div>
+  <div class="mbody" id="mbody"></div>
+</div></section>
+
+<section class="order" id="order"><div class="in">
+  <div><span class="kick">Plan an order</span><h2 data-split>Build your <em>spread.</em></h2>
+    <p class="l rv">Choose how many of each. We'll work out the best box combination and price, and write the message for you. Send it to us on Instagram.</p>
+    <div class="qs" id="qs"></div></div>
+  <div class="sum rv"><h3>Your order</h3><ul id="lines"></ul><div class="tot" id="tot">₹0</div><div class="sv" id="sv"></div>
+    <div class="msg" id="msg">Add something to start.</div>
+    <div class="acts"><button class="btn" id="send" data-mag>Copy and open Instagram ↗</button></div>
+    <p class="fine">Prices follow our menu. Flavours and final availability are confirmed on Instagram.</p></div>
 </div></section>
 
 <section class="story">
+  <div class="ph rv"><img data-sp=".03" src="../assets/bite/stall.jpg" alt="The Bite Me team at their stall"></div>
   <div><span class="kick">The story</span><h2 data-split>A small idea, <em>sold in person.</em></h2>
-    <p class="rv">Bite Me started as a student business built through Mesa School of Business's Build Your Own Business (BYOB) programme. A five-person team, one stall, and a simple belief: everyday dessert cravings should be easy to satisfy, share and gift.</p></div>
-  <div class="stats">
-    <div class="st rv"><div class="n" data-count="1" data-pre="₹" data-suf=" lakh">0</div><p>revenue generated</p></div>
-    <div class="st rv" style="--d:1"><div class="n" data-count="5">0</div><p>people on the team</p></div>
-    <div class="st rv" style="--d:2"><div class="n" data-count="6">0</div><p>bite-sized products</p></div>
-  </div>
+    <p class="rv">Bite Me started as a student business built through Mesa School of Business's Build Your Own Business (BYOB) programme. A five-person team, one stall, a chalkboard menu and a belief that everyday dessert cravings should be easy to satisfy, share and gift.</p>
+    <div class="stats"><div class="st rv"><div class="n" data-count="1" data-pre="₹" data-suf=" lakh">0</div><p>revenue generated</p></div><div class="st rv" style="--d:1"><div class="n" data-count="5">0</div><p>person team</p></div><div class="st rv" style="--d:2"><div class="n" data-count="20" data-suf="+">0</div><p>flavours on the menu</p></div></div></div>
 </section>
 
 <footer>
+  <img class="lg" src="../assets/bite/logo.png" alt="Bite Me">
   <h2 data-split>It all starts with <em>just a bite.</em></h2>
-  <p class="rv">Follow Bite Me for new bites, flavours and where we're setting up next.</p>
+  <p class="rv">Let's plan a dessert spread your guests will remember. More flavours coming very soon.</p>
   <a class="btn" href="https://instagram.com/_bitemeifucan" target="_blank" rel="noopener" data-mag>@_bitemeifucan on Instagram ↗</a>
   <div class="fine"><span>Bite Me · A BYOB project</span><span>Website concept by Trisha Jain</span></div>
 </footer>
@@ -210,36 +283,62 @@ footer .fine{margin-top:90px;font-family:var(--mono);font-size:.66rem;letter-spa
 <script src="../assets/base.js"></script>
 <script>
 var P=[
- {n:'Tarts',e:'bite-sized',img:'tarts',d:'Crisp shells piped high with dark chocolate ganache or cloud-soft cream, topped with hazelnut, cranberry and berry.',c:['Chocolate','Cream','Crunch']},
- {n:'Puffs',e:'golden',img:'puffs',d:'Flaky, buttery puff pastry holding a savoury filling of slow-cooked tomato, whipped cheese and a little something cured.',c:['Savoury','Flaky','Baked fresh']},
- {n:'Brownie bites',e:'dipped',img:'brownie-bites',d:'Fudgy brownie squares dipped in chocolate and finished with a white chocolate drizzle.',c:['Fudgy','Chocolate coated','Shareable']},
- {n:'Truffle balls',e:'rolled',img:'truffles',d:'Hand-rolled truffles in dark, white and cocoa-dusted finishes, packed nine to a box for gifting.',c:['Dark','White','Gift box']},
- {n:'Granola bites',e:'crunchy',img:'granola-bites',d:'Nutty granola squares topped with smooth chocolate, almonds and pistachios. Indulgent, with a bit of crunch.',c:['Nuts','Chocolate','Crunch']},
- {n:'Cupcakes',e:'swirled',img:'cupcakes',d:'Chocolate, vanilla with a violet and blueberry, caramel popcorn, and red velvet. Four swirls, no wrong answer.',c:['4 flavours','Buttercream','Swirled']}
+ {n:'Cheesecakes',e:'little',img:'cheesecake-box',d:'A little cheesecake, a lot of flavour. Perfect for dessert tables, celebrations, launches and corporate events.',c:['Biscoff','Peanut Butter','Blueberry','Nutella','Chocolate Kunafa'],pr:'Event and gifting pricing on request'},
+ {n:'Tarts',e:'glossy',img:'tarts',d:'Crisp shells piped high and finished with care. Soft, indulgent and made for easy, mess-free bites.',c:['Chocolate Hazelnut','Strawberry White Chocolate','Chocolate Raspberry','Salted Caramel Pecan','Raspberry & Pistachio'],pr:'From <b>₹99</b> a piece'},
+ {n:'Cupcakes',e:'swirled',img:'cupcakes',d:'Small cupcakes, big personality. Full-size flavours plus mini ones for dessert spreads.',c:['Red Velvet','Lemon & Blueberry','Choco & Nutella','Popcorn & Caramel','Salted Caramel','Dark Choc & Orange'],pr:'From <b>₹89</b> a piece'},
+ {n:'Brownies',e:'fudgy',img:'brownie-bites',d:'Rich, fudgy and perfectly portioned for a little chocolate fix. Dipped and drizzled, or served warm with ice cream.',c:['Double Chocolate','Brownie bite box','With ice cream'],pr:'Brownie with ice cream <s>₹159</s> <b>₹109</b>'},
+ {n:'Puffs',e:'golden',img:'puffs',d:'Flaky, buttery puff pastry with a savoury filling, for the guests who want something other than sweet.',c:['Savoury','Flaky','Baked fresh'],pr:'<b>₹99</b> each'},
+ {n:'Truffle balls',e:'rolled',img:'truffles',d:'Hand-rolled truffles in dark, white and cocoa-dusted finishes, packed nine to a box for gifting.',c:['Dark','White','Gift box'],pr:'Ask us on Instagram'},
+ {n:'Granola bites',e:'crunchy',img:'granola-bites',d:'Nutty granola squares topped with smooth chocolate, almonds and pistachios. Indulgent, with a bit of crunch.',c:['Nuts','Chocolate','Crunch'],pr:'Ask us on Instagram'}
 ];
-var cur=0;
-// showcase build
-var st=document.getElementById('sticky'),it=document.getElementById('items');
+var cur=0,st=document.getElementById('sticky'),it=document.getElementById('items');
 P.forEach(function(p,i){var im=document.createElement('img');im.src='../assets/bite/'+p.img+'.jpg';im.alt=p.n;if(i===0)im.className='on';st.insertBefore(im,document.getElementById('sn'));
-  it.insertAdjacentHTML('beforeend','<div class="it'+(i===0?' on':'')+'" data-i="'+i+'"><div class="mimg"><img src="../assets/bite/'+p.img+'.jpg" alt="'+p.n+'" loading="lazy"></div><span class="no">0'+(i+1)+' / 06</span><h3>'+p.n+' <em>'+p.e+'</em></h3><p>'+p.d+'</p><div class="ch">'+p.c.map(function(c){return '<span>'+c+'</span>'}).join('')+'</div></div>')});
+  it.insertAdjacentHTML('beforeend','<div class="it'+(i===0?' on':'')+'" data-i="'+i+'"><div class="mimg"><img src="../assets/bite/'+p.img+'.jpg" alt="'+p.n+'" loading="lazy"></div><span class="no">0'+(i+1)+' / 0'+P.length+'</span><h3>'+p.n+' <em>'+p.e+'</em></h3><p>'+p.d+'</p><div class="ch">'+p.c.map(function(c){return '<span>'+c+'</span>'}).join('')+'</div><div class="pr">'+p.pr+'</div></div>')});
 var imgs=st.querySelectorAll('img');
 function setCur(i){if(i===cur)return;imgs.forEach(function(m,k){m.classList.remove('prev');if(k===cur){m.classList.remove('on');m.classList.add('prev')}});imgs[i].classList.add('on');cur=i;document.getElementById('sn').textContent='0'+(i+1);document.querySelectorAll('.it').forEach(function(e,k){e.classList.toggle('on',k===i)});setTimeout(function(){imgs.forEach(function(m,k){if(k!==cur)m.classList.remove('prev')})},1000)}
 var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setCur(+e.target.dataset.i)})},{rootMargin:'-45% 0px -45% 0px'});
 document.querySelectorAll('.it').forEach(function(e){io2.observe(e)});
-// marquee
-(function(){var h='';for(var k=0;k<4;k++)P.forEach(function(p){h+='<span>'+p.n+'</span>'});document.getElementById('mq').innerHTML=h})();
-// statement words
+(function(){var h='';for(var k=0;k<3;k++)['Cheesecakes','Tarts','Cupcakes','Brownies','Puffs','Truffles','Granola bites'].forEach(function(x){h+='<span>'+x+'</span>'});document.getElementById('mq').innerHTML=h})();
 (function(){var el=document.getElementById('stt'),t=el.dataset.t,g=false,h='';t.split(/(\*)/).forEach(function(s){if(s==='*'){g=!g;return}s.split(' ').forEach(function(w){if(w)h+='<span class="w'+(g?' g':'')+'">'+w+'</span> '})});el.innerHTML=h;
   var w=el.querySelectorAll('.w');function u(){var r=el.getBoundingClientRect(),p=(innerHeight*.85-r.top)/(r.height+innerHeight*.3);var n=Math.floor(Math.max(0,Math.min(1,p))*w.length*1.15);w.forEach(function(x,i){x.classList.toggle('lit',i<n)})}
   addEventListener('scroll',u,{passive:true});u()})();
-// parallax
 (function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;var els=document.querySelectorAll('[data-sp]');function u(){els.forEach(function(e){var r=e.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var c=(r.top+r.height/2-innerHeight/2);e.style.transform='translateY('+(-c*+e.dataset.sp)+'px) scale(1.02)'})}addEventListener('scroll',u,{passive:true});u()})();
-// box planner
-var sel={};
-function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('show')},2200)}
-document.getElementById('pick').innerHTML=P.map(function(p,i){return '<button class="pk" data-i="'+i+'" aria-pressed="false"><img src="../assets/bite/'+p.img+'.jpg" alt="" loading="lazy" style="object-position:50% 55%"><b>✓</b><span>'+p.n+'</span></button>'}).join('');
-document.querySelectorAll('.pk').forEach(function(b){b.onclick=function(){var i=b.dataset.i;sel[i]=!sel[i];b.classList.toggle('on',sel[i]);b.setAttribute('aria-pressed',!!sel[i]);msg()}});
-function text(){var n=P.filter(function(p,i){return sel[i]}).map(function(p){return p.n.toLowerCase()});if(!n.length)return '';var l=n.length>1?n.slice(0,-1).join(', ')+' and '+n[n.length-1]:n[0];return "Hi Bite Me! I'd love to order a box with "+l+". Can you tell me what's available?"}
-function msg(){document.getElementById('msg').textContent=text()||'Pick at least one treat.'}
-document.getElementById('send').onclick=function(){var t=text();if(!t){toast('Pick a treat first');return}try{navigator.clipboard.writeText(t)}catch(e){}toast('Message copied. Paste it in our DMs.');setTimeout(function(){window.open('https://instagram.com/_bitemeifucan','_blank','noopener')},900)};
+// why cards
+document.getElementById('wg').innerHTML=[['One event, multiple flavours','Give guests a dessert spread instead of one dessert, so they can discover their favourites.'],['Easy to eat','No cutting, plates or complicated serving. Pick one up, take a bite, keep enjoying the event.'],['Made for mingling','Built for events where people are moving around, networking, celebrating and socialising.'],['Perfectly portioned','Not everyone wants a whole slice after a meal. Sometimes one bite is exactly enough.'],['Made for gifting','Thoughtful, premium gifts that offer variety without being overwhelming.'],['A little more fun','Why choose between Biscoff, Nutella, blueberry or chocolate kunafa when you can have all of them?']].map(function(x,i){return '<div class="wc rv" style="--d:'+(i%3)+'"><div class="n">0'+(i+1)+'</div><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join('');
+
+/* ---------- menu & pricing ---------- */
+var PK={cup:{1:89,2:159,4:309,6:459,8:599},tart:{1:99,2:179,4:349,6:499,8:649}};
+var MENU=[
+ {k:'cup',n:'Cupcakes',img:'cupcake-caramel',fl:'Red Velvet · Lemon &amp; Blueberry · Choco &amp; Nutella · Popcorn &amp; Caramel',rows:[['1 piece',89],['Box of 2',159],['Box of 4',309],['Box of 6',459],['Box of 8',599]]},
+ {k:'tart',n:'Tarts',img:'tart-choc-raspberry',fl:'Chocolate Hazelnut · Strawberry White Chocolate · Chocolate Raspberry · Salted Caramel Pecan',rows:[['1 piece',99],['Box of 2',179],['Box of 4',349],['Box of 6',499],['Box of 8',649]]},
+ {k:'box',n:'Assorted boxes',img:'cheesecake-box',fl:'Mix cupcakes and tarts in one box.',rows:[['1 Cupcake + 1 Tart',169],['2 Tarts + 1 Cupcake',249],['2 Cupcakes + 2 Tarts',319],['3 Tarts + 1 Cupcake',329]]},
+ {k:'more',n:'Brownies &amp; puffs',img:'brownie-box',fl:'Double chocolate brownie bites and savoury puffs.',rows:[['Brownie with ice cream',109,159],['Puff (savoury)',99]]}
+];
+var mi=0;
+function drawMenu(){document.getElementById('mtabs').innerHTML=MENU.map(function(m,i){return '<button class="'+(i===mi?'on':'')+'" data-i="'+i+'">'+m.n+'</button>'}).join('');
+  var m=MENU[mi];document.getElementById('mbody').innerHTML='<div class="mimg"><img src="../assets/bite/'+m.img+'.jpg" alt=""></div><div class="board"><h3>'+m.n+'</h3><p class="fl">'+m.fl+'</p><ul class="pl">'+m.rows.map(function(r){return '<li'+(r[2]?' class="save"':'')+'><span>'+r[0]+(r[2]?' <small style="color:var(--cherry)">30% off</small>':'')+'</span><span>'+(r[2]?'<s>₹'+r[2]+'</s>':'')+'₹'+r[1]+'</span></li>'}).join('')+'</ul></div>'}
+document.getElementById('mtabs').onclick=function(e){var b=e.target.closest('button');if(!b)return;mi=+b.dataset.i;drawMenu()};
+drawMenu();
+
+/* ---------- order planner ---------- */
+var Q={cup:0,tart:0,puff:0,brownie:0},ITEMS=[
+ {k:'cup',n:'Cupcakes',img:'cupcakes',s:'₹89 each, boxes from 2 to 8'},
+ {k:'tart',n:'Tarts',img:'tarts',s:'₹99 each, boxes from 2 to 8'},
+ {k:'puff',n:'Puffs',img:'puffs',s:'₹99 each'},
+ {k:'brownie',n:'Brownie with ice cream',img:'brownie-bites',s:'₹109 (30% off ₹159)'}];
+function best(packs,n){var sizes=Object.keys(packs).map(Number).sort(function(a,b){return b-a}),c=[0],ch=[null];for(var i=1;i<=n;i++){c[i]=Infinity;sizes.forEach(function(s){if(s<=i&&c[i-s]+packs[s]<c[i]){c[i]=c[i-s]+packs[s];ch[i]=s}})}var out={},r=n;while(r>0){out[ch[r]]=(out[ch[r]]||0)+1;r-=ch[r]}return{cost:c[n],parts:out}}
+function drawQ(){document.getElementById('qs').innerHTML=ITEMS.map(function(x){return '<div class="q'+(Q[x.k]?' act':'')+'"><img src="../assets/bite/'+x.img+'.jpg" alt=""><div><b>'+x.n+'</b><small>'+x.s+'</small></div><div class="stp"><button data-k="'+x.k+'" data-d="-1" aria-label="Fewer '+x.n+'">−</button><output>'+Q[x.k]+'</output><button data-k="'+x.k+'" data-d="1" aria-label="More '+x.n+'">+</button></div></div>'}).join('');calc()}
+document.getElementById('qs').onclick=function(e){var b=e.target.closest('button');if(!b)return;Q[b.dataset.k]=Math.max(0,Math.min(60,Q[b.dataset.k]+ +b.dataset.d));drawQ()};
+var order={tot:0,txt:''};
+function calc(){var L=[],tot=0,save=0,txt=[];
+  [['cup','Cupcakes'],['tart','Tarts']].forEach(function(a){var n=Q[a[0]];if(!n)return;var b=best(PK[a[0]],n),single=n*PK[a[0]][1];var parts=Object.keys(b.parts).map(Number).sort(function(x,y){return y-x}).map(function(s){return b.parts[s]+' × '+(s===1?'single':'box of '+s)}).join(', ');L.push([n+' '+(n===1?a[1].slice(0,-1):a[1]),parts,b.cost]);tot+=b.cost;save+=single-b.cost;txt.push(n+' '+a[1].toLowerCase())});
+  if(Q.puff){L.push([Q.puff+' Puffs','₹99 each',Q.puff*99]);tot+=Q.puff*99;txt.push(Q.puff+' puffs')}
+  if(Q.brownie){L.push([Q.brownie+' Brownie with ice cream','₹109 each',Q.brownie*109]);tot+=Q.brownie*109;txt.push(Q.brownie+' brownie with ice cream')}
+  document.getElementById('lines').innerHTML=L.length?L.map(function(l){return '<li><span>'+l[0]+'<small>'+l[1]+'</small></span><span>₹'+l[2]+'</span></li>'}).join(''):'<li><span style="color:#7a5a4b">Nothing yet</span><span></span></li>';
+  document.getElementById('tot').textContent='₹'+tot;document.getElementById('sv').textContent=save>0?'Box pricing saves you ₹'+save:'';
+  var t=txt.length?"Hi Bite Me! I'd like to order "+txt.join(', ').replace(/, ([^,]*)$/,' and $1')+". Could you confirm flavours, availability and a delivery date? (Estimated ₹"+tot+")":'';
+  document.getElementById('msg').textContent=t||'Add something to start.';order={tot:tot,txt:t}}
+function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('show')},2400)}
+document.getElementById('send').onclick=function(){if(!order.txt){toast('Add something first');return}try{navigator.clipboard.writeText(order.txt)}catch(e){}toast('Message copied. Paste it in our Instagram DMs.');setTimeout(function(){window.open('https://instagram.com/_bitemeifucan','_blank','noopener')},900)};
+drawQ();
 </script></body></html>
