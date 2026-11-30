@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Design Lab | Identity, poster, social</title>
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+:root{--c1:#E8589A;--c2:#D6F25C;--c3:#1B1418;--c4:#FFD9E6}
+header{padding:120px 0 30px}
+header h1{font-size:clamp(2.8rem,7vw,6rem)}header h1 em{color:var(--pink)}
+section{padding:70px 0}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.hd h2{font-size:clamp(2rem,4.4vw,3.4rem)}.hd h2 em{color:var(--pink)}.hd p{max-width:400px;color:var(--muted)}
+/* identity */
+.ident{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+.stage{border-radius:30px;min-height:420px;display:grid;place-items:center;transition:background .5s;position:relative;overflow:hidden}
+.stage .lock{text-align:center;position:relative;z-index:2}
+.stage .mark{width:150px;height:150px;margin:0 auto 14px;transition:border-radius .6s var(--ease),background .5s,transform .6s var(--ease);display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:4.4rem}
+.stage:hover .mark{transform:rotate(-8deg) scale(1.06)}
+.stage .word{font-size:clamp(3rem,8vw,5.6rem);line-height:.9;transition:color .5s}
+.stage small{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;display:block;margin-top:12px;opacity:.7}
+.orb{position:absolute;border-radius:50%;opacity:.5;filter:blur(2px);animation:drift 8s ease-in-out infinite}
+@keyframes drift{50%{transform:translate(20px,-24px)}}
+.ctrl{background:var(--paper);border:1px solid var(--line);border-radius:30px;padding:28px}
+.ctrl h3{font-size:1.3rem;margin-bottom:14px}
+.ctrl .grp{margin-bottom:20px}
+.ctrl .grp>span{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:8px}
+.pal{display:flex;gap:8px;flex-wrap:wrap}
+.pal button{display:flex;border-radius:99px;overflow:hidden;border:2px solid transparent;padding:0;height:34px;transition:.25s}
+.pal button i{width:22px;display:block}
+.pal button.on,.pal button:hover{border-color:var(--ink);transform:scale(1.08)}
+.opt{display:flex;gap:8px;flex-wrap:wrap}
+.opt button{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-size:.82rem;font-weight:700;transition:.25s}
+.opt button.on,.opt button:hover{background:var(--ink);color:var(--bg)}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.sw div{height:52px;border-radius:12px;display:flex;align-items:end;padding:6px;font-family:var(--mono);font-size:.58rem;transition:background .5s}
+/* posters */
+.posters{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ps{aspect-ratio:3/4;border-radius:22px;overflow:hidden;position:relative;transition:transform .5s var(--ease),box-shadow .5s;cursor:pointer;box-shadow:0 20px 40px -24px rgba(27,20,24,.5)}
+.ps:hover{transform:translateY(-12px) rotate(-1.5deg);box-shadow:0 36px 50px -26px rgba(27,20,24,.6)}
+.ps svg{width:100%;height:100%;display:block}
+.ps .cap{position:absolute;left:12px;bottom:12px;background:var(--bg);padding:4px 12px;border-radius:99px;font-size:.72rem;font-weight:700;opacity:0;transform:translateY(8px);transition:.35s}
+.ps:hover .cap{opacity:1;transform:none}
+.spin{transform-origin:200px 250px;animation:rot 18s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pl 3s ease-in-out infinite}@keyframes pl{50%{transform:scale(1.12)}}
+.stripe{animation:sl 6s linear infinite}@keyframes sl{to{transform:translateX(-60px)}}
+/* carousel */
+.car{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.phone{width:min(330px,100%);margin:0 auto;aspect-ratio:4/5;border-radius:26px;overflow:hidden;position:relative;box-shadow:0 30px 60px -28px rgba(27,20,24,.55);background:#000;touch-action:pan-y}
+.track{display:flex;height:100%;transition:transform .6s var(--ease)}
+.slide{flex:0 0 100%;height:100%;padding:30px;display:flex;flex-direction:column;justify-content:space-between}
+.slide h4{font-family:var(--display);font-weight:800;font-size:2.4rem;line-height:.95;letter-spacing:-.03em}
+.slide p{font-size:.9rem}
+.slide .big{font-family:var(--serif);font-style:italic;font-size:5.5rem;line-height:.9}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:16px}
+.dots i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:.4s var(--ease)}.dots i.on{width:26px;background:var(--ink)}
+.cbtn{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.cbtn button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;font-size:1.1rem;transition:.25s}.cbtn button:hover{background:var(--ink);color:var(--bg)}
+.why li{margin:10px 0 10px 18px;color:#3a2f36}
+@media(max-width:860px){.ident,.car{grid-template-columns:1fr}.posters{grid-template-columns:1fr 1fr}}@media(max-width:520px){.posters{grid-template-columns:1fr}}
+</style></head><body>
+<div id="prog"></div><a class="back" href="../index.html">← Portfolio</a>
+<header><div class="wrap"><span class="tag">Design · Identity, poster, social</span><h1 data-split style="margin-top:18px">The design <em>lab.</em></h1>
+<p style="color:var(--muted);max-width:620px;margin-top:14px">Three small systems built from scratch in SVG and CSS: a brand identity you can restyle, a poster series, and a social carousel. Everything here is drawn in code.</p></div></header>
+
+<section><div class="wrap">
+  <div class="hd"><div><span class="kick">01</span><h2 data-split>Identity <em>system</em></h2></div><p>Change the palette, mark shape and typeface and watch the whole lockup adapt. This is how I think about a brand as a system, not a logo.</p></div>
+  <div class="ident">
+    <div class="stage" id="stage"><div class="orb" style="width:240px;height:240px;left:-60px;top:-60px" id="o1"></div><div class="orb" style="width:180px;height:180px;right:-40px;bottom:-40px;animation-delay:-3s" id="o2"></div>
+      <div class="lock"><div class="mark" id="mark">b</div><div class="word" id="word">bite me</div><small id="tagl">Small treats · big cravings</small></div></div>
+    <div class="ctrl"><h3>Restyle it</h3>
+      <div class="grp"><span>Palette</span><div class="pal" id="pal"></div></div>
+      <div class="grp"><span>Mark shape</span><div class="opt" id="shape"></div></div>
+      <div class="grp"><span>Wordmark style</span><div class="opt" id="font"></div></div>
+      <div class="grp"><span>Colours in use</span><div class="sw" id="sw"></div></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="hd"><div><span class="kick">02</span><h2 data-split>Poster <em>series</em></h2></div><p>Three posters from one idea: oversized type, one bold shape, one accent. Hover to lift.</p></div>
+  <div class="posters">
+    <div class="ps rv"><svg viewBox="0 0 400 533"><rect width="400" height="533" fill="#E8589A"/><g class="spin"><circle cx="200" cy="250" r="150" fill="none" stroke="#1B1418" stroke-width="3" stroke-dasharray="3 14" stroke-linecap="round"/></g><circle class="pulse" cx="200" cy="250" r="96" fill="#D6F25C" stroke="#1B1418" stroke-width="5"/><text x="200" y="268" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="62" fill="#1B1418">two</text><text x="200" y="326" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="62" fill="#1B1418">bites.</text><text x="34" y="60" font-family="DM Mono" font-size="13" letter-spacing="3" fill="#1B1418">NO. 01 / SERIES</text><text x="34" y="490" font-family="Bricolage Grotesque" font-weight="800" font-size="30" fill="#FFD9E6">That's all it takes.</text></svg><span class="cap">Poster 01 · Two bites</span></div>
+    <div class="ps rv" style="--d:1"><svg viewBox="0 0 400 533"><rect width="400" height="533" fill="#1B1418"/><g class="stripe" fill="#D6F25C"><rect x="-60" y="80" width="30" height="500" transform="skewX(-14)"/><rect x="0" y="80" width="30" height="500" transform="skewX(-14)"/><rect x="60" y="80" width="30" height="500" transform="skewX(-14)"/><rect x="120" y="80" width="30" height="500" transform="skewX(-14)"/><rect x="180" y="80" width="30" height="500" transform="skewX(-14)"/><rect x="240" y="80" width="30" height="500" transform="skewX(-14)"/><rect x="300" y="80" width="30" height="500" transform="skewX(-14)"/><rect x="360" y="80" width="30" height="500" transform="skewX(-14)"/><rect x="420" y="80" width="30" height="500" transform="skewX(-14)"/></g><rect x="0" y="0" width="400" height="190" fill="#1B1418"/><text x="30" y="120" font-family="Bricolage Grotesque" font-weight="800" font-size="86" fill="#FFD9E6">gift</text><text x="30" y="178" font-family="Instrument Serif" font-style="italic" font-size="70" fill="#E8589A">it.</text><rect x="30" y="400" width="340" height="100" rx="20" fill="#E8589A" stroke="#1B1418" stroke-width="4"/><text x="200" y="448" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="30" fill="#1B1418">six treats, one box</text><text x="200" y="478" text-anchor="middle" font-family="DM Mono" font-size="12" letter-spacing="3" fill="#1B1418">10% OFF A FULL BOX</text></svg><span class="cap">Poster 02 · Gift it</span></div>
+    <div class="ps rv" style="--d:2"><svg viewBox="0 0 400 533"><rect width="400" height="533" fill="#D6F25C"/><g class="pulse"><path d="M60 330 Q200 90 340 330 Z" fill="#E8589A" stroke="#1B1418" stroke-width="5" stroke-linejoin="round"/></g><circle cx="200" cy="250" r="10" fill="#1B1418"/><text x="200" y="400" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="70" fill="#1B1418">cravings</text><text x="200" y="460" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="60" fill="#1B1418">have rights.</text><text x="34" y="56" font-family="DM Mono" font-size="13" letter-spacing="3" fill="#1B1418">NO. 03 / SERIES</text></svg><span class="cap">Poster 03 · Cravings</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="hd"><div><span class="kick">03</span><h2 data-split>Social <em>carousel</em></h2></div><p>A four-slide Instagram post built to be swiped: hook, problem, idea, call to action. Drag or use the arrows.</p></div>
+  <div class="car"><div><div class="phone" id="phone"><div class="track" id="trk">
+      <div class="slide" style="background:#E8589A;color:#1B1418"><span class="mono">swipe →</span><div class="big">hungry?</div><h4>or just bored?</h4></div>
+      <div class="slide" style="background:#1B1418;color:#FFD9E6"><span class="mono" style="color:#D6F25C">the problem</span><h4>full-size desserts are a commitment.</h4><p>Too big to share. Too much to gift. Too much to finish on a Tuesday.</p></div>
+      <div class="slide" style="background:#D6F25C;color:#1B1418"><span class="mono">the idea</span><h4>make it <span style="font-family:var(--serif);font-style:italic;font-weight:400">bite-sized.</span></h4><p>Small treats, curated combos, easy to share and easy to gift.</p></div>
+      <div class="slide" style="background:#FFD9E6;color:#1B1418"><span class="mono">your move</span><h4>build a box of six.</h4><p>@_bitemeifucan</p></div></div></div>
+    <div class="dots" id="dots"></div><div class="cbtn"><button onclick="go(-1)" aria-label="Previous">←</button><button onclick="go(1)" aria-label="Next">→</button></div></div>
+    <div><h3 style="font-size:1.6rem;margin-bottom:10px">Why it's built this way</h3><ul class="why"><li><b>Slide 1</b> stops the scroll with a question, not a logo.</li><li><b>Slide 2</b> names a problem the audience already feels.</li><li><b>Slide 3</b> gives the brand idea in under ten words.</li><li><b>Slide 4</b> asks for one action only.</li></ul></div></div>
+</div></section>
+<div style="height:60px"></div>
+
+<script src="../assets/base.js"></script>
+<script>
+var PALS=[['#E8589A','#D6F25C','#1B1418','#FFD9E6'],['#2E5BFF','#FFC531','#10131F','#E6ECFF'],['#2E7D4F','#FF9B54','#14201A','#E3F3E8'],['#F0391D','#FFD966','#2A1408','#FFF3DA']];
+var st={p:0,s:'circle',f:'sans'};
+var SH={circle:'50%',pill:'999px',squircle:'32%',tag:'8px 50% 50% 8px'};
+function paint(){var p=PALS[st.p],stg=document.getElementById('stage');
+  stg.style.background=p[3];document.getElementById('o1').style.background=p[0];document.getElementById('o2').style.background=p[1];
+  var m=document.getElementById('mark');m.style.background=p[0];m.style.color=p[3];m.style.borderRadius=SH[st.s];m.style.width=st.s==='pill'?'220px':'150px';m.style.height='150px';
+  var w=document.getElementById('word');w.style.color=p[2];w.style.fontFamily=st.f==='sans'?'var(--display)':'var(--serif)';w.style.fontStyle=st.f==='sans'?'normal':'italic';w.style.fontWeight=st.f==='sans'?800:400;
+  document.getElementById('tagl').style.color=p[2];
+  document.getElementById('sw').innerHTML=p.map(function(c,i){return '<div style="background:'+c+';color:'+(i===2?'#fff':'#1B1418')+'">'+c+'</div>'}).join('');
+  document.getElementById('pal').innerHTML=PALS.map(function(q,i){return '<button class="'+(i===st.p?'on':'')+'" onclick="st.p='+i+';paint()" aria-label="Palette '+(i+1)+'">'+q.map(function(c){return '<i style="background:'+c+'"></i>'}).join('')+'</button>'}).join('');
+  document.getElementById('shape').innerHTML=Object.keys(SH).map(function(k){return '<button class="'+(k===st.s?'on':'')+'" onclick="st.s=\''+k+'\';paint()">'+k+'</button>'}).join('');
+  document.getElementById('font').innerHTML=[['sans','Bold sans'],['serif','Italic serif']].map(function(f){return '<button class="'+(f[0]===st.f?'on':'')+'" onclick="st.f=\''+f[0]+'\';paint()">'+f[1]+'</button>'}).join('');
+}
+paint();
+var cur=0,N=4;document.getElementById('dots').innerHTML=Array(N).fill('<i></i>').join('');
+function go(d){cur=(cur+d+N)%N;set()}
+function set(){document.getElementById('trk').style.transform='translateX(-'+cur*100+'%)';document.querySelectorAll('#dots i').forEach(function(e,i){e.classList.toggle('on',i===cur)})}
+set();
+(function(){var ph=document.getElementById('phone'),x0=null;ph.addEventListener('pointerdown',function(e){x0=e.clientX});addEventListener('pointerup',function(e){if(x0===null)return;var dx=e.clientX-x0;if(Math.abs(dx)>40)go(dx<0?1:-1);x0=null})})();
+setInterval(function(){if(!document.hidden&&document.getElementById('phone').matches(':not(:hover)'))go(1)},4500);
+</script></body></html>
