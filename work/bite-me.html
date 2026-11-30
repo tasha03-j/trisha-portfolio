@@ -121,6 +121,15 @@ em{font-family:var(--ff);font-style:italic;font-weight:300;color:var(--gold)}
 .wc p{color:#e6cdb6;font-size:.95rem}
 @media(max-width:900px){.wg{grid-template-columns:1fr 1fr}}@media(max-width:560px){.wg{grid-template-columns:1fr}}
 
+.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:70px}
+.pc{padding:34px;border-radius:26px;border:1px solid var(--line)}
+.pc.bad{background:transparent;border-style:dashed}
+.pc.good{background:var(--peach);color:var(--cocoa);border-color:var(--peach)}
+.pc .mono{color:var(--cherry);display:block;margin-bottom:14px}
+.pc h3{font-size:clamp(1.8rem,3vw,2.6rem);margin-bottom:14px}
+.pc p{color:#e6cdb6;max-width:480px}.pc.good p{color:#4a2a20}
+.bsd{font-size:clamp(2rem,4vw,3.4rem);margin-bottom:26px}
+@media(max-width:760px){.pf{grid-template-columns:1fr}}
 /* MENU */
 .menu{padding:120px 5vw;background:var(--cocoa2);border-block:1px solid var(--line)}
 .mn{max-width:1180px;margin:0 auto}
@@ -206,7 +215,7 @@ footer .fine{margin-top:90px;font-family:var(--mono);font-size:.66rem;letter-spa
     <span class="kick rv">Bite-sized desserts · events &amp; gifting</span>
     <h1 data-split>It all starts with <em>just a bite.</em></h1>
     <svg class="drizzle" viewBox="0 0 420 30" aria-hidden="true"><path d="M4 18 C40 4 70 28 110 14 S180 6 220 18 S300 28 340 12 S400 8 416 16"/></svg>
-    <p class="sub rv" style="--d:4">Why commit to one big dessert when you can have a little bit of everything? Cheesecakes, tarts, cupcakes, brownies and puffs, made small on purpose.</p>
+    <p class="sub rv" style="--d:4">Dessert, but make it plural. Tiny cheesecakes, tarts, cupcakes and brownies you can mix, match and share. All the indulgence, none of the commitment.</p>
     <div class="row rv" style="--d:5"><a class="btn red" href="#order" data-mag>Plan an order →</a><a class="btn ghost" href="#show" data-mag>See the menu ↓</a></div>
   </div>
   <div class="ph"><div class="arch"><img src="../assets/bite/tarts.jpg" alt="Four chocolate and cream tarts on a wooden board"></div>
@@ -217,10 +226,10 @@ footer .fine{margin-top:90px;font-family:var(--mono);font-size:.66rem;letter-spa
 
 <div class="mq"><div id="mq"></div></div>
 
-<section class="state"><p id="stt" data-t="Why commit to one big dessert when you can have *a little bit of everything?* One event, many flavours. No plates, no cutting, just *one delicious bite* that is exactly enough."></p></section>
+<section class="state"><p id="stt" data-t="Nobody wants a food coma and a fridge full of leftover cake. We make *small, rich, shareable* bites instead. Try five flavours. Skip the guilt trip. Be the one who brought *the dessert everyone talks about.*"></p></section>
 
 <section class="show" id="show">
-  <div class="head"><div><span class="kick rv">The menu</span><h2 data-split>Seven ways to <em>indulge.</em></h2></div><p class="rv">Every piece is bite-sized by design, so guests can try more than one flavour.</p></div>
+  <div class="head"><div><span class="kick rv">The menu</span><h2 data-split>Seven ways to <em>indulge.</em></h2></div><p class="rv">Pick a few. Mix them up. Nobody's counting.</p></div>
   <div class="sg">
     <div class="sticky" id="sticky"><span class="n" id="sn">01</span></div>
     <div class="items" id="items"></div>
@@ -243,8 +252,13 @@ footer .fine{margin-top:90px;font-family:var(--mono);font-size:.66rem;letter-spa
 </section>
 
 <section class="why">
-  <span class="kick rv">Why bite-sized?</span>
-  <h2 data-split>One event. <em>Many flavours.</em></h2>
+  <span class="kick rv">The thinking behind Bite Me</span>
+  <h2 data-split>Dessert has an <em>all-or-nothing</em> problem.</h2>
+  <div class="pf">
+    <div class="pc bad rv"><span class="mono">The problem</span><h3>One big dessert is one big decision.</h3><p>A whole cake means one flavour, one sugar crash and a sad leftover slice by Thursday. Our generation grew up on sampler boxes, tasting flights and "can I try yours?" We want variety, and we want it to look good on a story.</p></div>
+    <div class="pc good rv" style="--d:1"><span class="mono">The fix</span><h3>Shrink it. Multiply it.</h3><p>Bite Me turns dessert into a little bit of everything. Small enough to say yes to, rich enough to remember, and made to be passed around instead of finished alone.</p></div>
+  </div>
+  <h3 class="bsd rv">Bite-sized <em>by design</em></h3>
   <div class="wg" id="wg"></div>
 </section>
 
@@ -304,7 +318,7 @@ document.querySelectorAll('.it').forEach(function(e){io2.observe(e)});
   addEventListener('scroll',u,{passive:true});u()})();
 (function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;var els=document.querySelectorAll('[data-sp]');function u(){els.forEach(function(e){var r=e.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var c=(r.top+r.height/2-innerHeight/2);e.style.transform='translateY('+(-c*+e.dataset.sp)+'px) scale(1.02)'})}addEventListener('scroll',u,{passive:true});u()})();
 // why cards
-document.getElementById('wg').innerHTML=[['One event, multiple flavours','Give guests a dessert spread instead of one dessert, so they can discover their favourites.'],['Easy to eat','No cutting, plates or complicated serving. Pick one up, take a bite, keep enjoying the event.'],['Made for mingling','Built for events where people are moving around, networking, celebrating and socialising.'],['Perfectly portioned','Not everyone wants a whole slice after a meal. Sometimes one bite is exactly enough.'],['Made for gifting','Thoughtful, premium gifts that offer variety without being overwhelming.'],['A little more fun','Why choose between Biscoff, Nutella, blueberry or chocolate kunafa when you can have all of them?']].map(function(x,i){return '<div class="wc rv" style="--d:'+(i%3)+'"><div class="n">0'+(i+1)+'</div><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join('');
+document.getElementById('wg').innerHTML=[['No guilt trip','Small enough to enjoy without overthinking it. Indulgence is more fun when it is not a negotiation with yourself.'],['Variety over commitment','Why pick between Biscoff, Nutella, blueberry or chocolate kunafa when one box has all of them?'],['Pass the box, not the plate','No cutting, no plates, no awkward "who wants the last slice". Dessert that works when people are up and mingling.'],['Camera-ready','Every bite is styled to look good on your story before it ever reaches your mouth.'],['Gifting that is not awkward','A box of six says "thinking of you" without the over-the-top energy of a whole cake.'],['Made for the moment','Launches, birthdays, study dates, office parties. Dessert that fits the moment instead of taking it over.']].map(function(x,i){return '<div class="wc rv" style="--d:'+(i%3)+'"><div class="n">0'+(i+1)+'</div><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join('');
 
 /* ---------- menu & pricing ---------- */
 var PK={cup:{1:89,2:159,4:309,6:459,8:599},tart:{1:99,2:179,4:349,6:499,8:649}};
